@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- Review tool: shows a page at a true phone width. Usage: tools/frame.html?w=375&h=812&src=/%3Fseek%3D6 (add &nojs=1 to block scripts, &sel=.pairs&y=400 to scroll, &wait=800 to scroll after page hooks have run) -->
+<meta charset="utf-8"><title>Frame</title>
+<style>html,body{margin:0;background:#888}iframe{border:0;display:block;background:#fff}</style>
+<iframe id="f"></iframe>
+<script>
+var q=new URLSearchParams(location.search), f=document.getElementById('f');
+if(q.get('nojs'))f.setAttribute('sandbox','allow-same-origin'); /* ?nojs=1: page runs without JavaScript */
+/* &sel=.signs&y=400: scroll the page to that element plus y px once loaded */
+f.onload=function(){setTimeout(function(){var w=f.contentWindow,d=w.document,s=q.get('sel'),y=+(q.get('y')||0),el=s&&d.querySelector(s);if(el||y)w.scrollTo(0,(el?el.getBoundingClientRect().top+w.scrollY:0)+y);},+(q.get('wait')||0));};
+f.width=q.get('w')||375; f.height=q.get('h')||812; f.src=q.get('src')||'../';
+</script>

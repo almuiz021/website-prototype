@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>All pages · StraViTech prototype</title>
+<style>
+  @font-face { font-family: "Newsreader"; src: url("fonts/newsreader_vf_latest_latin-opsz-normal.woff2") format("woff2"); font-weight: 200 800; }
+  @font-face { font-family: "Inter"; src: url("fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+  body { margin: 0; background: #0a0f1c; color: #edf0f4; font: 400 16px/1.55 Inter, system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 64px 24px 96px; }
+  h1 { font: 400 2.6rem/1.1 Newsreader, Georgia, serif; margin: 0 0 8px; letter-spacing: -.02em; }
+  .sub { color: #a5aebb; margin: 0 0 40px; }
+  h2 { font: 600 13px/1 Inter, sans-serif; color: #737e8f; margin: 40px 0 10px; }
+  a.row { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 18px 0; border-top: 1px solid rgba(222,230,242,.1); color: inherit; text-decoration: none; }
+  a.row:hover b { text-decoration: underline; text-underline-offset: 4px; }
+  a.row b { font: 400 1.35rem/1.25 Newsreader, Georgia, serif; }
+  a.row span { grid-column: 1; color: #a5aebb; font-size: 14.5px; }
+  a.row em { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-style: normal; font-size: 13px; color: #737e8f; }
+  .new em { color: #4fc3e0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>All pages</h1>
+  <p class="sub">Every version of the prototype, newest direction first.</p>
+
+  <h2>New direction</h2>
+  <a class="row new" href="/mock-home/"><b>Mock Home</b><span>The whole Home in the new direction: video hero, Newsreader, live product screens. Switches for Navy / Paper and Left / Center.</span><em>Latest</em></a>
+  <a class="row" href="/direction/"><b>Direction comparison</b><span>The first sample: blueprint vs paper, heading fonts, one product screen and the growth-plan page.</span><em>Sample</em></a>
+
+  <h2>Current build</h2>
+  <a class="row" href="/"><b>Home (current)</b><span>The dark Home as it stands today.</span><em>Live build</em></a>
+  <a class="row" href="/how-we-work/"><b>How we work (v2)</b><span>Ring story, morph form across the areas, stage drawings, project list.</span><em>Live build</em></a>
+  <a class="row" href="/how-we-work2/"><b>How we work (comparison)</b><span>The earlier build with only section 2 swapped for the ring story.</span><em>Comparison</em></a>
+</main>
+</body>
+</html>

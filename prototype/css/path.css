@@ -1,0 +1,145 @@
+/* §4 How we work, short: filling path (content/home.md §4, D115, D116). Markup: tools/build_path.py.
+   One scroll progress value fills the line and lights the dots (js/path.js, both ways). Each card
+   plays once when its dot lights. Default CSS = line full, dots lit, final frames (no JS, reduced motion). */
+
+.how { padding-block: var(--space-section); background: var(--white); }
+.how__head { text-align: center; margin-bottom: var(--space-8); }
+.how__head h2 { max-width: 15em; margin-inline: auto; }
+.how__head .lede { margin: var(--space-3) auto 0; max-width: 32em; color: var(--grey-600); font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); }
+.accent-word { color: var(--cyan-600); }
+.how__link { text-align: center; margin: var(--space-7) 0 0; }
+
+/* ---------- Path layout ---------- */
+.wp { position: relative; --dot: 40px; --col: 48px; }
+.wp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-7); }
+.wp-stage { position: relative; display: grid; grid-template-columns: var(--col) 1fr; column-gap: var(--space-3); row-gap: var(--space-4); }
+.wp-dot {
+  grid-column: 1; grid-row: 1; justify-self: center; z-index: 2;
+  position: relative;
+  width: var(--dot); height: var(--dot); border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums;
+  background: var(--navy-800); color: var(--white);
+  box-shadow: 0 0 0 4px var(--white);
+  transition: background-color 0.25s, color 0.25s;
+}
+.wp-dot::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; box-shadow: 0 0 0 0 rgba(18, 165, 201, 0.5); opacity: 0; }
+.wp-text { grid-column: 2; grid-row: 1; padding-top: 4px; transition: opacity 0.4s var(--ease-settle), translate 0.4s var(--ease-settle); }
+.wp-text h3 { font-family: var(--font-heading); font-weight: 600; font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); line-height: 1.25; color: var(--navy-800); }
+.wp-num { color: var(--grey-600); font-family: var(--font-body); font-size: 0.7em; font-weight: 600; margin-right: 0.3em; vertical-align: 0.12em; }
+.wp-free { vertical-align: 0.2em; margin-left: 0.4em; font-size: 12px; background: rgba(18, 165, 201, 0.12); color: var(--cyan-600); }
+.wp-text p { margin: var(--space-2) 0 0; font-size: clamp(1rem, 0.97rem + 0.12vw, 1.0625rem); line-height: 1.5; color: var(--ink); max-width: 26em; }
+.wp-card { grid-column: 2; grid-row: 2; padding: var(--space-5); border-radius: 20px; }
+.wp-card .sk-art { font-size: 13px; }
+
+/* The line: track + cyan fill, from the first dot's centre to the last (JS sets --top / --len) */
+.wp-line { position: absolute; left: calc(var(--col) / 2 - 1px); top: var(--top, 20px); height: var(--len, calc(100% - 40px)); width: 2px; background: var(--line); border-radius: 2px; }
+.wp-fill { position: absolute; inset: 0; background: var(--cyan-500); border-radius: 2px; box-shadow: 0 0 12px rgba(18, 165, 201, 0.35); transform-origin: top; transform: scaleY(var(--p, 1)); }
+
+@media (min-width: 960px) {
+  .wp { --col: 64px; }
+  .wp-list { gap: var(--space-8); }
+  .wp-stage { grid-template-columns: 1fr var(--col) 1fr; column-gap: var(--space-7); align-items: center; }
+  .wp-dot { grid-column: 2; }
+  .wp-text { grid-column: 1; grid-row: 1; justify-self: end; text-align: right; max-width: 30rem; }
+  .wp-text p { margin-left: auto; }
+  .wp-card { grid-column: 3; grid-row: 1; max-width: 30rem; width: 100%; }
+  .wp-stage--flip .wp-text { grid-column: 3; justify-self: start; text-align: left; }
+  .wp-stage--flip .wp-text p { margin-left: 0; }
+  .wp-stage--flip .wp-card { grid-column: 1; justify-self: end; }
+  .wp-line { left: calc(50% - 1px); }
+}
+
+/* ---------- Live path (JS adds .is-live when motion is allowed) ---------- */
+.is-live .wp-stage:not(.is-lit) .wp-dot { background: var(--white); color: var(--grey-600); box-shadow: 0 0 0 4px var(--white), inset 0 0 0 2px var(--line); }
+.is-live .wp-stage:not(.is-lit) .wp-text { opacity: 0.4; translate: 0 6px; }
+.is-live .wp-stage.is-lit .wp-dot::after { animation: wp-ring 0.6s var(--ease-settle) both; }
+@keyframes wp-ring { 0% { opacity: 1; box-shadow: 0 0 0 0 rgba(18, 165, 201, 0.55); } 100% { opacity: 0; box-shadow: 0 0 0 12px rgba(18, 165, 201, 0); } }
+.no-anim .wp-text, .no-anim .wp-dot { transition: none !important; }
+.no-anim .wp-dot::after { animation: none !important; }
+
+/* =========================================================
+   Cards (each about 3.5 s, delays in seconds from the dot lighting)
+   ========================================================= */
+/* 01 consultation booked */
+.wp1__row { display: flex; align-items: center; justify-content: space-between; gap: 1em; padding: 0.6em 0; border-top: 1px solid var(--line); }
+.wp1__row:first-of-type { margin-top: 0.4em; }
+.wp1__k { display: inline-flex; align-items: center; gap: 0.45em; font-size: 0.85em; color: var(--grey-600); }
+.wp1__k .sk-ico { width: 1.2em; height: 1.2em; color: var(--cyan-600); }
+.wp1__v { position: relative; font-weight: 600; color: var(--navy-800); }
+.wp1__cover { position: absolute; inset: -2px -3px; background: var(--white); transform: scaleX(0); transform-origin: right; }
+[data-play] .wp1__cover { animation: wp-type 0.8s steps(11, end) 0.5s both; }
+@keyframes wp-type { from { transform: scaleX(1); } }
+[data-play] .wp1__v2 { animation: sk-in 420ms var(--ease-settle) 1.4s both; }
+.wp1__ok { display: flex; align-items: center; gap: 0.5em; margin-top: 0.6em; }
+.wp1__chip { background: rgba(18, 165, 201, 0.12); color: var(--cyan-600); }
+[data-play] .wp1__chip { animation: sk-in 420ms var(--ease-settle) 2.3s both; }
+
+/* 02 flow map with three gaps */
+.wp2__map { position: relative; height: 5.4em; margin-top: 0.6em; }
+.wp2__node { position: absolute; top: 1.6em; translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: 0.4em; z-index: 2; }
+.wp2__node i { width: 0.9em; height: 0.9em; border-radius: 50%; background: var(--white); box-shadow: inset 0 0 0 2px var(--navy-800); }
+.wp2__node b { font-size: 0.8em; font-weight: 600; color: var(--ink); white-space: nowrap; }
+[data-play] .wp2__node { animation: sk-in 420ms var(--ease-settle) var(--d) both; }
+.wp2__link { position: absolute; top: calc(1.6em + 0.45em - 1px); width: 20%; height: 2px; background: #b9c4cf; transform-origin: left; }
+[data-play] .wp2__link { animation: sk-grow 350ms linear var(--d) both; }
+.wp2__gap { position: absolute; top: 0; translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: 0.25em; }
+.wp2__gap b { font-size: 0.7em; font-weight: 600; padding: 0.15em 0.5em; border-radius: 99px; background: var(--story-grey-700); color: var(--white); }
+.wp2__gap i { width: 0.7em; height: 0.7em; border-radius: 50%; background: var(--cyan-500); box-shadow: 0 0 0 4px rgba(18, 165, 201, 0.18); margin-top: 0.15em; }
+[data-play] .wp2__gap b { animation: wp-gap 1.6s var(--ease-settle) var(--d) both; }
+[data-play] .wp2__gap i { animation: sk-tick-in 300ms var(--ease-settle) calc(var(--d) + 0.9s) both; }
+@keyframes wp-gap { 0% { opacity: 0; scale: 0.6; } 20% { opacity: 1; scale: 1.12; } 35%, 100% { opacity: 1; scale: 1; } }
+
+/* 03 plan priorities re-sort into order */
+.wp3__list { position: relative; height: calc(4 * 2.6em); margin-top: 0.5em; }
+.wp3__row { position: absolute; left: 0; right: 0; top: calc(var(--r) * 2.6em); height: 2.2em; display: flex; align-items: center; gap: 0.6em; padding: 0 0.6em; border-radius: 8px; border: 1px solid var(--line); background: var(--white); }
+.wp3__n { width: 1.5em; height: 1.5em; flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 0.8em; font-weight: 600; background: var(--navy-800); color: var(--white); }
+.wp3__t { flex: 1; min-width: 0; font-size: 0.9em; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wp3__m { font-size: 0.72em; background: rgba(18, 165, 201, 0.12); color: var(--cyan-600); }
+[data-play] .wp3__row { animation: sk-in 420ms var(--ease-settle) var(--d) both, wp-sort 0.8s var(--ease-in-out) 1.3s both; }
+@keyframes wp-sort { from { translate: 0 calc((var(--r0) - var(--r)) * 2.6em); } }
+[data-play] .wp3__n { animation: sk-fade 300ms ease 2.0s both; }
+[data-play] .wp3__m { animation: sk-in 420ms var(--ease-settle) var(--d) both; }
+
+/* 04 systems go live, team trained */
+.wp4__row { display: flex; align-items: center; gap: 0.6em; padding: 0.5em 0; border-top: 1px solid var(--line); }
+.wp4__row:first-of-type { margin-top: 0.4em; }
+.wp4__t { flex: 1; font-weight: 600; font-size: 0.92em; }
+.wp4__st { display: grid; justify-items: end; }
+.wp4__st > * { grid-area: 1 / 1; }
+.wp4__a { opacity: 0; }
+[data-play] .wp4__a { animation: sk-on-off 1ms linear var(--t) both; opacity: 1; }
+[data-play] .wp4__b { animation: sk-in 420ms var(--ease-settle) var(--t) both; }
+@keyframes sk-on-off { to { opacity: 0; } }
+
+/* 05 progress towards a goal (no axis numbers) */
+.wp5__chart { display: block; width: 100%; height: 7em; margin-top: 0.6em; overflow: visible; }
+.wp5__grid { stroke: var(--line); stroke-width: 1; fill: none; vector-effect: non-scaling-stroke; }
+.wp5__goal { stroke: var(--grey-600); stroke-width: 1.25; stroke-dasharray: 5 4; fill: none; vector-effect: non-scaling-stroke; }
+.wp5__line { stroke: var(--cyan-500); stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.wp5__dot { fill: var(--cyan-500); }
+[data-play] .wp5__line { animation: sk-draw 1.8s var(--ease-in-out) 0.3s both; }
+[data-play] .wp5__dot { animation: sk-fade 300ms ease 2.1s both; }
+.wp5__foot { display: flex; align-items: center; justify-content: space-between; margin-top: 0.5em; }
+.wp5__ok { display: inline-flex; align-items: center; gap: 0.5em; }
+.wp5__ok .sk-chip { background: rgba(18, 165, 201, 0.12); color: var(--cyan-600); }
+[data-play] .wp5__ok .sk-chip { animation: sk-in 420ms var(--ease-settle) 2.7s both; }
+
+/* Before its dot lights, a card waits as its frame and header, dimmed; its contents play when lit */
+.wp-card .sk-card { transition: opacity 0.4s var(--ease-settle); }
+.is-live .wp-stage:not(.is-lit) .wp-card .sk-card { opacity: 0.45; }
+.no-anim .wp-card .sk-card { transition: none !important; }
+
+/* Phones: the dot carries the number; tighter panels; flow-map labels alternate rows */
+@media (max-width: 959px) {
+  .wp-num { display: none; }
+  .wp-card { padding: var(--space-3); border-radius: 16px; }
+  .wp-card .sk-art { font-size: 12.5px; }
+}
+@container sk (max-width: 420px) {
+  .wp-card .sk-meta { display: none; }
+  .wp2__map { height: 6.4em; }
+  .wp2__node:nth-of-type(even) b { margin-top: 1.25em; }
+  .wp3__row { padding: 0 0.45em; gap: 0.45em; }
+  .wp3__t { font-size: 0.86em; }
+}

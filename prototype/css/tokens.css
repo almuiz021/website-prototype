@@ -1,0 +1,128 @@
+/* StraViTech design tokens.
+   Source of truth: docs/04-visual-motion/brand-identity.md (colour, type),
+   visual-direction.md (scale, grid, spacing, shape), motion-library.md (timing).
+   Carried unchanged into the final stack (Phase 7). */
+
+/* ---------- Fonts (self-hosted, Latin subset, variable) ---------- */
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sora";
+  src: url("../fonts/sora-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+/* Metric-matched fallbacks, so text does not shift when the fonts arrive */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("Helvetica"), local("Liberation Sans");
+  size-adjust: 107.1%;
+  ascent-override: 90.4%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Sora Fallback";
+  src: local("Arial"), local("Helvetica"), local("Liberation Sans");
+  size-adjust: 112%;
+  ascent-override: 89%;
+  descent-override: 26.5%;
+  line-gap-override: 0%;
+}
+
+:root {
+  /* ---------- Colour: core ---------- */
+  --white: #ffffff;
+  --tint: #eaf3f7;
+  --navy-950: #0a1633;
+  --navy-800: #1b2b56;
+  --ink: #1a2733;
+  --grey-600: #5a6672;
+  --line: #d9e2ea;
+
+  /* ---------- Colour: accents ---------- */
+  --teal-700: #007494;   /* interaction only */
+  --cyan-500: #12a5c9;   /* the change; text only on Navy 950 */
+  --cyan-300: #4fc3e0;   /* highlights on dark */
+  --cyan-600: #0e93b4;   /* cyan for large display words on light (≥ 24 px): 3.6:1 on white, 3.2:1 on tint */
+
+  /* ---------- Colour: on dark ---------- */
+  --on-dark: #e6edf5;
+  --on-dark-muted: #a9b6c6;
+
+  /* ---------- Colour: story greys (D72) ---------- */
+  --story-grey-700: #33435f;
+  --story-grey-500: #5e6e88;
+
+  /* ---------- Colour: feedback ---------- */
+  --error: #b42318;
+
+  /* ---------- Type ---------- */
+  --font-heading: "Sora", "Sora Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", "Inter Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --text-h1: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+  --text-h2: clamp(1.625rem, 1.25rem + 1.6vw, 2.375rem);
+  --text-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-h4: clamp(1.0625rem, 1.04rem + 0.1vw, 1.125rem);
+  --text-lede: clamp(1.125rem, 1.05rem + 0.4vw, 1.25rem);
+  --text-body: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem);
+  --text-small: 0.875rem;
+  --text-label: clamp(0.75rem, 0.73rem + 0.1vw, 0.8125rem);
+  --text-button: clamp(0.9375rem, 0.92rem + 0.1vw, 1rem);
+
+  /* ---------- Layout ---------- */
+  --container: 1200px;
+  --container-text: 760px;
+  --gutter-page: 20px;
+  --grid-gap: 16px;
+
+  /* ---------- Spacing (4 px base) ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-section: clamp(4rem, 2.8rem + 5vw, 7.5rem);
+
+  /* ---------- Shape ---------- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+  --border: 1px solid var(--line);
+  --shadow-float: 0 8px 24px rgba(10, 22, 51, 0.10);
+
+  /* ---------- Motion ---------- */
+  --dur-fast: 150ms;
+  --dur-base: 200ms;
+  --dur-moderate: 300ms;
+  --dur-reveal: 400ms;
+  --dur-draw: 600ms;
+  --dur-slide: 1000ms;
+  --stagger-cards: 60ms;
+  --stagger-emblems: 120ms;
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-linear: linear;
+
+  /* ---------- Header ---------- */
+  --header-h: 72px;
+}
+
+@media (min-width: 640px) {
+  :root { --gutter-page: 32px; --grid-gap: 24px; }
+}
+@media (min-width: 960px) {
+  :root { --gutter-page: 48px; --header-h: 80px; }
+}

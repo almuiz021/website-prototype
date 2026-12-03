@@ -1,0 +1,292 @@
+/* Home page sections. content/home.md is the spec for each block. */
+
+/* =========================================================
+   §1 Hero (D59, D84, D85, D89)
+   Default styles = the final layout (no JS, reduced motion, phones, after the intro).
+   html.hero-intro = the opening state on desktop: the headline alone, large and centred.
+   js/hero.js moves it into place (FLIP) after a 1.5 s hold.
+   ========================================================= */
+.hero { padding-block: var(--space-5) var(--space-7); }
+.hero__wrap { display: flex; flex-direction: column; gap: var(--space-6); }
+.hero__grid { display: contents; }                  /* phones: text (with buttons) → story */
+.hero__foot { margin-top: var(--space-6); }
+
+.hero__eyebrow { color: var(--grey-600); margin: 0 0 var(--space-3); }
+.hero__text { --hero-h1: clamp(2.125rem, 1.2rem + 3.6vw, 3rem); }
+.hero__title {
+  font-size: var(--hero-h1);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  text-wrap: wrap;
+  margin-bottom: var(--space-5);
+}
+.hero__g { display: inline; }
+.hero__em { color: var(--cyan-600); }           /* the two words that carry the idea: Growth, choice */
+.hero__line { display: block; }
+.hero__br { display: none; }
+.hero__lede {                 /* 70% of the headline size (D95) */
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: calc(var(--hero-h1) * 0.7);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+  color: var(--navy-800);
+  text-wrap: balance;
+}
+.hero__accent {
+  display: block;
+  margin-top: var(--space-1);
+  font-weight: 600;
+  color: var(--cyan-600);       /* same cyan as "choice" (D94) */
+}
+.hero__accent::after {        /* the cyan line: a graphic, never text colour */
+  content: "";
+  display: block;
+  width: 64px; height: 2px;
+  margin-top: var(--space-3);
+  background: var(--cyan-500);
+  transform-origin: left center;
+}
+.hero__actions { display: flex; flex-direction: column; gap: var(--space-3); }
+.hero__actions .btn { width: 100%; }
+.hero__micro { color: var(--grey-600); margin: var(--space-3) 0 0; }
+
+@media (min-width: 640px) {
+  .hero__actions { flex-direction: row; flex-wrap: wrap; }
+  .hero__actions .btn { width: auto; }
+}
+
+/* Desktop final layout: text left, story right (6 / 6), buttons centred below both */
+@media (min-width: 960px) {
+  .hero {
+    min-height: calc(100svh - var(--header-h));
+    display: flex;
+    padding-block: var(--space-5) var(--space-7);
+  }
+  .hero__wrap { flex: 1; gap: 0; }
+  .hero__grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+    align-items: center;
+  }
+  .hero__text { grid-column: 1 / span 6; padding-right: var(--space-4); container-type: inline-size; }
+  .hero__panel { grid-column: 7 / span 6; }
+  .hero__text { --hero-h1: min(4rem, 10.2cqi); }    /* the longest line fills the column */
+  .hero__g { display: block; }
+  .hero__foot { margin-top: var(--space-6); }
+  .btn--lg { min-height: 56px; padding: 0 22px; font-size: 1rem; }
+  .btn--lg svg { width: 22px; height: 22px; }
+}
+
+/* Opening state: the headline alone, large, centred on two lines */
+@media (min-width: 960px) {
+  .hero-intro .hero__grid { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+  .hero-intro .hero__text { grid-column: 1 / -1; padding-right: 0; container-type: normal; }
+  .hero-intro .hero__eyebrow,
+  .hero-intro .hero__lede,
+  .hero-intro .hero__panel { display: none; }
+  .hero-intro .hero__title {
+    width: max-content;
+    font-size: min(7rem, calc((min(100vw, 1800px) - 2 * var(--gutter-page)) / 17.6));
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    margin-bottom: 0;
+  }
+  .hero-intro .hero__g { display: inline-block; }
+  .hero-intro .hero__foot { display: none; }        /* the opening is the headline alone */
+  .hero-intro .hero__br { display: inline; }
+}
+
+/* After the move (html.hero-reveal, timed from the start of the move):
+   eyebrow fades in, the two subline lines slide in from the left, the cyan line draws,
+   then the story panel fades in. The story itself starts when hero.js releases it. */
+@media (min-width: 960px) {
+  .hero-reveal .hero__eyebrow { animation: hero-fade 400ms var(--ease-settle) 1000ms backwards; }
+  .hero-reveal .hero__line:nth-child(1) { animation: hero-slide-in 600ms var(--ease-settle) 1100ms backwards; }
+  .hero-reveal .hero__line:nth-child(2) { animation: hero-slide-in 600ms var(--ease-settle) 1300ms backwards; }
+  .hero-reveal .hero__accent::after { animation: hero-line var(--dur-draw) var(--ease-settle) 1700ms backwards; }
+  .hero-reveal .hero__panel { animation: hero-fade 600ms var(--ease-settle) 1800ms backwards; }
+}
+@keyframes hero-fade { from { opacity: 0; } }
+@keyframes hero-slide-in { from { opacity: 0; transform: translateX(-24px); } }
+@keyframes hero-line { from { transform: scaleX(0); } }
+
+/* Buttons wait for the story (D93): space is kept, nothing shifts.
+   They stay focusable, so a keyboard user reaching them reveals them at once. */
+.hero-cta-wait .hero__actions .btn { opacity: 0; transform: scale(0); }
+.hero-cta-wait .hero__micro { opacity: 0; }
+/* ...then each grows from its own centre, settling without bounce */
+.hero-cta-in .hero__actions .btn { animation: hero-pop 450ms var(--ease-settle) backwards; transform-origin: 50% 50%; }
+.hero-cta-in .hero__actions .btn + .btn { animation-delay: 100ms; }
+.hero-cta-in .hero__micro { animation: hero-fade 300ms var(--ease-settle) 450ms backwards; }
+@keyframes hero-pop { from { opacity: 0; transform: scale(0); } }
+
+/* Phones: the subline slides in from the left, the cyan line draws in */
+@media (max-width: 959px) and (prefers-reduced-motion: no-preference) {
+  .js .hero__line:nth-child(1) { animation: hero-slide-in 600ms var(--ease-settle) 300ms backwards; }
+  .js .hero__line:nth-child(2) { animation: hero-slide-in 600ms var(--ease-settle) 450ms backwards; }
+  .js .hero__accent::after { animation: hero-line var(--dur-draw) var(--ease-settle) 900ms backwards; }
+}
+
+/* =========================================================
+   H2 Building story timeline (M5)
+   Final frame = the normal styles below. Animations exist only while the
+   controller holds the story in ready / playing / paused.
+   ========================================================= */
+.hero-story { --t: 1; }
+@media (max-width: 639px) {
+  .hero-story { --t: 0.8; }                       /* phone: 12 s */
+  .hs-win--d, .hs-glass, .hs-extra { display: none; }
+}
+@media (min-width: 640px) {
+  .hs-win--m { display: none; }
+}
+
+/* drawing helpers */
+.hero-story .k-draw { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.hero-story .k-rise { transform-box: fill-box; transform-origin: 50% 100%; }
+.hero-story .k-beam { transform-box: fill-box; transform-origin: 0 50%; }
+.hero-story .k-pop  { transform-box: fill-box; transform-origin: 50% 50%; }
+.hs-lift { transform: translateY(-200px); }
+.hs-walker, .hs-amb-on { opacity: 0; }
+
+.hero-story[data-state="ready"] .a,
+.hero-story[data-state="playing"] .a,
+.hero-story[data-state="paused"] .a {
+  animation-duration: calc(var(--dur) * var(--t) * 1s);
+  animation-delay: calc(var(--d) * var(--t) * 1s);
+  animation-fill-mode: backwards;
+  animation-timing-function: var(--ease-settle);
+  animation-play-state: paused;
+}
+.hero-story[data-state="playing"][data-live] .a { animation-play-state: running; }
+/* review hook (?seek=s): hold the timeline at one moment */
+.hero-story[data-seek] .a { animation-delay: calc((var(--d) * var(--t) - var(--seek)) * 1s); }
+
+.hero-story[data-state] .k-fade    { animation-name: k-fade; }
+.hero-story[data-state] .k-fadeout { animation-name: k-fadeout; animation-timing-function: var(--ease-in-out); }
+.hero-story[data-state] .k-to30    { animation-name: k-fadeout; animation-timing-function: var(--ease-in-out); }
+.hero-story[data-state] .k-draw    { animation-name: k-draw; animation-timing-function: linear; }
+.hero-story[data-state] .k-rise    { animation-name: k-rise; }
+.hero-story[data-state] .k-beam    { animation-name: k-beam; }
+.hero-story[data-state] .k-pop     { animation-name: k-pop; }
+.hero-story[data-state] .k-blink   { animation-name: k-blink; animation-timing-function: linear; }
+.hero-story[data-state] .k-lift    { animation-name: k-lift; animation-timing-function: var(--ease-in-out); }
+.hero-story[data-state] .k-flow    { animation-name: k-flow; animation-timing-function: linear; }
+.hero-story[data-state] .k-glass   { animation-name: k-glass; animation-timing-function: var(--ease-in-out); }
+.hero-story[data-state] .k-walk    { animation-name: k-walk; animation-timing-function: cubic-bezier(0.3, 0.4, 0.4, 1); }
+.hero-story[data-state] .k-step    { animation-name: k-step; animation-timing-function: linear; }
+.hero-story[data-state] .k-pop-text { animation-name: k-pop-text; }
+.hero-story[data-state] .k-end     { animation-name: k-end; animation-timing-function: linear; }
+
+@keyframes k-fade    { from { opacity: 0; } }
+@keyframes k-fadeout { from { opacity: 1; } }
+@keyframes k-draw    { from { stroke-dashoffset: 1; } }
+@keyframes k-rise    { from { transform: scaleY(0); } }
+@keyframes k-beam    { from { transform: scaleX(0); opacity: 0; } }
+@keyframes k-pop     { from { transform: scale(0); opacity: 0; } }
+@keyframes k-blink   { 0%, 45% { opacity: 0; } 55%, 100% { opacity: 1; } }
+@keyframes k-lift    { from { transform: translateY(0); } }
+@keyframes k-flow {
+  0%   { transform: translateX(0);     opacity: 0; }
+  15%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { transform: translateX(276px); opacity: 0; }
+}
+@keyframes k-glass {
+  from { transform: translateX(-80px) skewX(-18deg);  opacity: 0.14; }
+  to   { transform: translateX(340px) skewX(-18deg); opacity: 0.14; }
+}
+@keyframes k-walk { from { transform: translateX(var(--from)); } }
+/* a step card: rises in, holds, fades out (its length is the whole step) */
+@keyframes k-step {
+  0%   { opacity: 0; transform: translateY(8px); }
+  7%   { opacity: 1; transform: none; }
+  93%  { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+@keyframes k-pop-text { from { opacity: 0; transform: translateX(-6px); } }
+@keyframes k-end  { from { opacity: 0; } to { opacity: 0; } }
+
+
+/* M6 Ambient: after the story, slow quiet life until paused or off screen */
+.hero-story[data-state="ambient"] .amb-off   { animation: amb-off 11s linear infinite; }
+.hero-story[data-state="ambient"] .amb-off-1 { animation-duration: 14s; animation-delay: 4s; }
+.hero-story[data-state="ambient"] .amb-off-2 { animation-duration: 17s; animation-delay: 9s; }
+.hero-story[data-state="ambient"] .hs-amb-on { animation: amb-on 9s linear infinite; }
+.hero-story[data-state="ambient"] .amb-on-1  { animation-duration: 13s; animation-delay: 3s; }
+.hero-story[data-state="ambient"] .amb-on-2  { animation-duration: 16s; animation-delay: 7s; }
+.hero-story[data-state="ambient"] .hs-lift   { animation: amb-lift 12s var(--ease-in-out) 2s infinite; }
+.hero-story[data-state="ambient"] .hs-walker { animation: amb-walk 20s linear 5s infinite backwards; }
+.hero-story[data-state="ambient"] * { animation-play-state: paused; }
+.hero-story[data-state="ambient"][data-live] * { animation-play-state: running; }
+
+@keyframes amb-off { 0%, 70%, 100% { opacity: 1; } 74%, 94% { opacity: 0; } }
+@keyframes amb-on  { 0%, 60%, 100% { opacity: 0; } 64%, 88% { opacity: 1; } }
+@keyframes amb-lift {
+  0%, 30%   { transform: translateY(-200px); }
+  45%, 75%  { transform: translateY(-80px); }
+  90%, 100% { transform: translateY(-200px); }
+}
+@keyframes amb-walk {
+  0%   { transform: translateX(-20px); opacity: 1; }
+  55%  { transform: translateX(660px); opacity: 1; }
+  100% { transform: translateX(660px); opacity: 0; }
+}
+
+/* =========================================================
+   §2 Client names: "Trusted by" (D98)
+   No JS / reduced motion: a still, centred, wrapping row of all logos.
+   With JS: an endless loop (js/logos.js) that pauses on hover, on keyboard focus,
+   off screen and with its pause button, and can be dragged or swiped.
+   ========================================================= */
+.logos { padding-block: var(--space-7) var(--space-8); }
+.logos .container { position: relative; }
+.logos__label {                 /* same style and size as the header name (D99) */
+  margin: 0 0 var(--space-6);
+  text-align: center;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.3rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--navy-800);
+}
+.logos__viewport { overflow: hidden; }
+.logos__track {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: var(--space-6) var(--space-8);
+}
+.logos__item { --h: 34px; flex: none; display: flex; align-items: center; }
+.logos__item img { display: block; height: calc(var(--h) * var(--s, 1)); width: auto; }
+.logos__lockup { display: inline-flex; align-items: center; gap: 10px; }
+.logos__lockup img { height: calc(var(--h) * var(--s, 1)); width: auto; }
+.logos__name {
+  font-family: var(--font-heading); font-weight: 600; font-size: 1.125rem;
+  color: var(--navy-800); letter-spacing: -0.01em; white-space: nowrap;
+}
+/* logos in their own colours (D99) */
+.logos__viewport:focus-visible { outline-offset: 6px; border-radius: var(--radius-md); }
+@media (min-width: 960px) { .logos__item { --h: 40px; } }
+
+/* Loop mode (set by js/logos.js) */
+.logos.is-looping .logos__viewport {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  cursor: grab;
+  touch-action: pan-y;            /* vertical page scroll stays native; horizontal drags move the row */
+}
+.logos.is-looping.is-dragging .logos__viewport { cursor: grabbing; }
+.logos.is-looping .logos__track {
+  flex-wrap: nowrap; justify-content: flex-start;
+  width: max-content;
+  gap: 0;
+  will-change: transform;
+  user-select: none; -webkit-user-select: none;
+}
+.logos.is-looping .logos__item { padding-inline: clamp(24px, 3vw, 44px); }
+.logos.is-looping .logos__item img { pointer-events: none; -webkit-user-drag: none; }

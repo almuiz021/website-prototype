@@ -1,0 +1,316 @@
+<title>StraViTech Brand Identity</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600&display=swap">
+<style>
+/* Layout: one reading column; light canvas with dark navy story panels (D71). Single light world on purpose: a brand specimen must show true colours. */
+:root{
+  color-scheme: light;
+  --white:#FFFFFF; --tint:#EAF3F7; --line:#D9E2EA;
+  --ink:#1A2733; --grey-600:#5A6672; --grey-400:#8A96A3; --grey-300:#C2CAD2;
+  --navy-950:#0A1633; --navy-800:#1B2B56; --teal-700:#007494; --cyan-500:#12A5C9; --cyan-300:#4FC3E0;
+  --dgrey-700:#33435F; --dgrey-500:#5E6E88;
+  --pass:#1F6F4A; --fail:#B42318;
+  --f-body:'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-sora:'Sora', 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+body{background:var(--white);color:var(--ink);font:16px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.band{padding-block:56px}
+.band.tint{background:var(--tint)}
+.band.dark{background:var(--navy-950);color:#E6EDF5}
+h1,h2,h3{font-family:var(--f-sora);color:var(--navy-800);text-wrap:balance;margin:0;letter-spacing:-0.02em}
+.dark h2,.dark h3{color:#FFFFFF}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.15;font-weight:600}
+h2{font-size:clamp(22px,2.6vw,28px);line-height:1.25;font-weight:600}
+h3{font-size:18px;line-height:1.35;font-weight:600}
+p{margin:0;max-width:68ch}
+.stack{display:flex;flex-direction:column;gap:16px}
+.stack.lg{gap:28px}
+.eyebrow{font:600 12px/1.4 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--teal-700)}
+.dark .eyebrow{color:var(--cyan-300)}
+.muted{color:var(--grey-600)}
+.dark .muted{color:#A9B6C6}
+.note{font-size:14px;color:var(--grey-600)}
+.dark .note{color:#A9B6C6}
+code{font:13px/1.4 ui-monospace,'SFMono-Regular',Menlo,monospace}
+
+/* header */
+.top{padding-block:40px 32px;border-bottom:1px solid var(--line)}
+.top .row{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.top img{width:64px;height:64px}
+.top p{margin-top:8px}
+
+/* logo row */
+.logos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.logo-tile{border-radius:12px;padding:28px 16px 16px;display:flex;flex-direction:column;align-items:center;gap:14px;border:1px solid var(--line)}
+.logo-tile img{width:min(160px,100%);height:auto}
+.logo-tile.on-tint{background:var(--tint);border-color:transparent}
+.logo-tile span{font-size:13px;text-align:center}
+
+/* swatches */
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sw{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--white);display:flex;flex-direction:column;min-width:0}
+.chip{height:64px}
+.sw .meta{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.4}
+.sw b{font-weight:600;color:var(--ink)}
+.cr{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.tag{font:500 11px/1 var(--f-body);padding:4px 6px;border-radius:4px;background:var(--tint);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag.ok{background:#E3F1EA;color:var(--pass)}
+.tag.no{background:#FBE9E7;color:var(--fail)}
+.role{color:var(--grey-600)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+
+/* story strip */
+.story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.frame{background:#0F1E40;border:1px solid #22325A;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.frame svg{width:100%;height:auto;display:block}
+.frame .cap{font:500 13px/1.3 var(--f-body);color:#C9D4E0}
+.frame .cap b{color:#FFFFFF;font-weight:600}
+
+/* type options */
+.opt{border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 343px;gap:28px;background:var(--white)}
+.opt header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sample{display:flex;flex-direction:column;gap:14px;min-width:0}
+.sample .h1{font-size:44px;line-height:1.1;color:var(--navy-800);text-wrap:balance}
+.sample .h2{font-size:26px;line-height:1.25;color:var(--navy-800)}
+.sample .body{font:16px/1.65 var(--f-body);color:var(--ink);max-width:60ch}
+.sample .cap{font:13px/1.5 var(--f-body);color:var(--grey-600)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{font:600 15px/1 var(--f-body);padding:13px 18px;border-radius:10px;background:var(--navy-800);color:#fff;border:0}
+.btn.ghost{background:transparent;color:var(--navy-800);box-shadow:inset 0 0 0 1.5px var(--navy-800)}
+.phone{border:1px solid var(--line);border-radius:18px;padding:22px 16px;background:var(--white);display:flex;flex-direction:column;gap:10px;min-width:0}
+.phone .lbl{font:500 11px/1 var(--f-body);color:var(--grey-400);letter-spacing:.06em;text-transform:uppercase}
+.phone .h1{font-size:32px;line-height:1.15;color:var(--navy-800);text-wrap:balance}
+.phone .body{font:15px/1.6 var(--f-body)}
+.sora{font-family:var(--f-sora);font-weight:600;letter-spacing:-0.02em}
+.verdict{font-size:14px;color:var(--grey-600);grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px}
+
+:focus-visible{outline:2px solid var(--teal-700);outline-offset:2px}
+.lockup-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px 28px;align-items:center;background:var(--white);border-radius:12px;padding:20px 24px}
+.lockup-row .note{grid-column:1/-1}
+.lockup{display:flex;align-items:center;gap:10px;min-width:0}
+.lockup img{width:44px;height:44px}
+.wm{color:var(--navy-800);font-size:26px;line-height:1;white-space:nowrap}
+.lockup.big .wm{font-size:clamp(36px,6vw,64px)}
+.wm .vi{color:var(--cyan-500)}
+.wm-sora{font-family:var(--f-sora);font-weight:600;letter-spacing:-0.01em}
+.dark-row{background:var(--navy-950)}
+.emblems{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.em{border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;column-gap:14px;row-gap:6px;align-items:end;color:var(--navy-800)}
+.em svg.lg{width:64px;height:64px;grid-row:1;grid-column:1}
+.em svg.sm{width:24px;height:24px;grid-row:1;grid-column:2;align-self:end}
+.em b{grid-column:1/-1;font:600 18px/1.3 var(--f-sora);margin-top:8px}
+.em span{grid-column:1/-1;font-size:13px;color:var(--grey-600)}
+@media (max-width:760px){.emblems{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.story.one{grid-template-columns:minmax(0,420px)}
+.frame.q8{background-color:var(--navy-950);border-color:transparent}
+.frame.q8.grid{background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:16px 16px}
+.dark-row .note{color:#A9B6C6}
+.dark-row .note b{color:#FFFFFF}
+.on-dark-wm{color:#FFFFFF}
+.band.dark{background-color:var(--navy-950);background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:24px 24px}
+.scale{display:flex;flex-direction:column;gap:18px}
+.scale .row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:baseline;border-top:1px solid var(--line);padding-top:14px}
+.scale .tok{font:500 12px/1.4 var(--f-body);color:var(--grey-600)}
+.radii{display:flex;gap:16px;flex-wrap:wrap}
+.radii div{width:120px;height:80px;border:1px solid var(--line);background:var(--tint);display:flex;align-items:flex-end;padding:8px;font-size:12px;color:var(--grey-600)}
+@media (max-width:760px){.scale .row{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media (max-width:760px){.lockup-row{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+  .logos,.story,.cols{grid-template-columns:minmax(0,1fr)}
+  .opt{grid-template-columns:minmax(0,1fr)}
+  .sample .h1{font-size:34px}
+}
+</style>
+
+<div class="top"><div class="wrap">
+  <div class="row">
+    <img src="logo-mark.png" alt="StraViTech logo mark">
+    <div>
+      <div class="eyebrow">Phase 4 · Topic 4.1 · brand identity (D73–D75)</div>
+      <h1>Logo, colour and type</h1>
+      <p class="muted">The StraViTech brand identity as decided, with contrast checked against WCAG. Source of truth: <code>docs/04-visual-motion/brand-identity.md</code>. Headline text is placeholder for meaning only; copy is written in Phase 5.</p>
+    </div>
+  </div>
+</div></div>
+
+<section class="band"><div class="wrap stack lg">
+  <div class="stack">
+    <div class="eyebrow">1 · Logo mark</div>
+    <h2>The logo mark, used exactly as supplied</h2>
+    <p class="muted">From the source artwork (layer 34). Files are in <code>assets/brand/</code>. The name beside the mark and the brand on dark panels are settled in Q7.</p>
+  </div>
+  <div class="logos">
+    <div class="logo-tile"><img src="logo-mark.png" alt="StraViTech logo mark on white"><span>On white</span></div>
+    <div class="logo-tile on-tint"><img src="logo-mark.png" alt="StraViTech logo mark on soft tint"><span>On Soft Tint</span></div>
+  </div>
+</div></section>
+
+<section class="band tint"><div class="wrap stack lg">
+  <div class="stack">
+    <div class="eyebrow">1.2 · The name (D76)</div>
+    <h2>StraViTech, with “Vi” in cyan</h2>
+    <p class="muted">Sora 600. Navy 800 with a cyan “Vi” on light; white with a cyan “Vi” on Navy 950, where the name appears without the mark.</p>
+  </div>
+  <div class="stack">
+    <div class="lockup-row">
+      <div class="lockup"><img src="logo-mark.png" alt=""><span class="wm wm-sora">Stra<span class="vi">Vi</span>Tech</span></div>
+      <div class="lockup big"><span class="wm wm-sora">Stra<span class="vi">Vi</span>Tech</span></div>
+      <p class="note"><b>Header lockup</b>: the mark, then the name. Cap height about 45% of the mark's height.</p>
+    </div>
+    <div class="lockup-row dark-row">
+      <div class="lockup"><span class="wm wm-sora on-dark-wm">Stra<span class="vi">Vi</span>Tech</span></div>
+      <div class="lockup big"><span class="wm wm-sora on-dark-wm">Stra<span class="vi">Vi</span>Tech</span></div>
+      <p class="note"><b>Footer and dark surfaces</b>: the name alone, white with a cyan “Vi” (6.2:1).</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap stack lg">
+  <div class="stack">
+    <div class="eyebrow">2 · Colour palette</div>
+    <h2>Navy anchors, teal is for interaction, cyan means change</h2>
+    <p class="muted">Contrast ratios on white, Soft Tint and the Navy 950 panel. Body text needs 4.5:1; large text and meaningful graphics need 3:1.</p>
+  </div>
+  <div class="pal">
+    <div class="sw"><div class="chip" style="background:var(--navy-950)"></div><div class="meta"><b>Navy 950 · #0A1633</b><span class="role">Dark story panels, CTA band, footer</span><div class="cr"><span class="tag ok">white 17.9</span></div></div></div>
+    <div class="sw"><div class="chip" style="background:var(--navy-800)"></div><div class="meta"><b>Navy 800 · #1B2B56</b><span class="role">Headings, primary button (the logo gear)</span><div class="cr"><span class="tag ok">white 13.8</span></div></div></div>
+    <div class="sw"><div class="chip" style="background:var(--teal-700)"></div><div class="meta"><b>Teal 700 · #007494</b><span class="role">Links, focus, small labels on light (interactive only)</span><div class="cr"><span class="tag ok">white 5.4</span><span class="tag ok">tint 4.8</span></div></div></div>
+    <div class="sw"><div class="chip" style="background:var(--cyan-500)"></div><div class="meta"><b>Cyan 500 · #12A5C9</b><span class="role">The change: StraViTech's contribution in every story. Text only on dark</span><div class="cr"><span class="tag ok">dark 6.2</span><span class="tag no">white 2.9</span></div></div></div>
+    <div class="sw"><div class="chip" style="background:var(--cyan-300)"></div><div class="meta"><b>Cyan 300 · #4FC3E0</b><span class="role">Highlights and glow on dark panels</span><div class="cr"><span class="tag ok">dark 8.7</span></div></div></div>
+    <div class="sw"><div class="chip" style="background:var(--tint)"></div><div class="meta"><b>Soft Tint · #EAF3F7</b><span class="role">Quiet sections, callouts</span><div class="cr"><span class="tag">surface</span></div></div></div>
+    <div class="sw"><div class="chip" style="background:var(--ink)"></div><div class="meta"><b>Ink · #1A2733</b><span class="role">Body text</span><div class="cr"><span class="tag ok">white 15.2</span></div></div></div>
+    <div class="sw"><div class="chip" style="background:var(--grey-600)"></div><div class="meta"><b>Grey 600 · #5A6672</b><span class="role">Captions, fine print</span><div class="cr"><span class="tag ok">white 5.9</span></div></div></div>
+    <div class="sw"><div class="chip" style="background:#E6EDF5"></div><div class="meta"><b>On dark · #E6EDF5</b><span class="role">Body text on Navy 950</span><div class="cr"><span class="tag ok">dark 15.1</span></div></div></div>
+    <div class="sw"><div class="chip" style="background:#A9B6C6"></div><div class="meta"><b>On dark muted · #A9B6C6</b><span class="role">Captions on Navy 950</span><div class="cr"><span class="tag ok">dark 8.7</span></div></div></div>
+    <div class="sw"><div class="chip" style="background:var(--line)"></div><div class="meta"><b>Line · #D9E2EA</b><span class="role">Hairlines, card borders</span><div class="cr"><span class="tag">surface</span></div></div></div>
+    <div class="sw"><div class="chip" style="background:var(--dgrey-700)"></div><div class="meta"><b>Story grey 700 · #33435F</b><span class="role">"Situation" fills on dark panels</span><div class="cr"><span class="tag">graphic</span></div></div></div>
+    <div class="sw"><div class="chip" style="background:var(--dgrey-500)"></div><div class="meta"><b>Story grey 500 · #5E6E88</b><span class="role">"Situation" lines on dark panels</span><div class="cr"><span class="tag ok">dark 3.5</span></div></div></div>
+    <div class="sw"><div class="chip" style="background:#B42318"></div><div class="meta"><b>Error · #B42318</b><span class="role">Form validation only, never in stories</span><div class="cr"><span class="tag ok">white 6.6</span></div></div></div>
+  </div>
+</div></section>
+
+<section class="band tint"><div class="wrap stack lg">
+  <div class="stack">
+    <div class="eyebrow">Illustration style (D77)</div>
+    <h2>Flat front elevation, like an architect's drawing</h2>
+    <p class="muted">Every drawing on the site follows this style: straight-on, no perspective, StraViTech's change in cyan construction lines, a faint blueprint grid behind on dark panels.</p>
+  </div>
+  <div class="story one">
+    <div class="frame q8 grid">
+      <svg viewBox="0 0 200 140" role="img" aria-label="A building drawn straight from the front, flat, with cyan blueprint lines, on a faint grid">
+        <rect x="0" y="126" width="200" height="2" fill="#33435F"/>
+        <rect x="60" y="30" width="80" height="96" fill="#EAF3F7"/>
+        <g fill="#1B2B56"><rect x="70" y="42" width="14" height="10"/><rect x="93" y="42" width="14" height="10"/><rect x="116" y="42" width="14" height="10"/><rect x="70" y="62" width="14" height="10"/><rect x="116" y="62" width="14" height="10"/><rect x="70" y="82" width="14" height="10"/><rect x="93" y="82" width="14" height="10"/><rect x="93" y="104" width="14" height="22"/></g>
+        <g fill="#4FC3E0"><rect x="93" y="62" width="14" height="10"/><rect x="116" y="82" width="14" height="10"/></g>
+        <g stroke="#12A5C9" stroke-width="1" fill="none"><line x1="60" y1="20" x2="140" y2="20"/><line x1="60" y1="16" x2="60" y2="24"/><line x1="140" y1="16" x2="140" y2="24"/><line x1="150" y1="30" x2="150" y2="126" stroke-dasharray="3 3"/></g>
+      </svg>
+      <div class="cap"><b>Flat front elevation</b> · blueprint grid behind</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap stack lg">
+  <div class="stack">
+    <div class="eyebrow">4.2 · The four area emblems (D79)</div>
+    <h2>Four parts of the building, one per area</h2>
+    <p class="muted">Sketches to fix the idea; final drawings are made from the Home hero artwork in Phase 6. Each has one cyan element: the part that changes. Shown large, then at the 24 px size used in menus and tags.</p>
+  </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="em-vision" viewBox="0 0 64 64"><rect x="8" y="8" width="48" height="48" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="23" y="22" width="18" height="26" fill="none" stroke="#12A5C9" stroke-width="2.5" stroke-dasharray="4 3"/><path d="M23 16h18M23 13v6M41 13v6" stroke="#12A5C9" stroke-width="2.5" fill="none"/></symbol>
+      <symbol id="em-structure" viewBox="0 0 64 64"><path d="M14 8v48M32 8v48M50 8v48M14 8h36M14 24h36M14 40h36M14 56h36" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M32 56L50 40" stroke="#12A5C9" stroke-width="3" fill="none"/></symbol>
+      <symbol id="em-operations" viewBox="0 0 64 64"><rect x="12" y="8" width="40" height="48" fill="none" stroke="currentColor" stroke-width="2.5"/><g fill="currentColor"><rect x="19" y="15" width="8" height="7"/><rect x="37" y="15" width="8" height="7"/><rect x="19" y="29" width="8" height="7"/><rect x="28" y="43" width="8" height="13"/></g><g fill="#12A5C9"><rect x="37" y="29" width="8" height="7"/><rect x="37" y="43" width="8" height="7"/></g></symbol>
+      <symbol id="em-presence" viewBox="0 0 64 64"><rect x="14" y="32" width="36" height="24" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M22 24v8M42 24v8" stroke="currentColor" stroke-width="2.5"/><rect x="10" y="10" width="44" height="14" rx="2" fill="#12A5C9"/><rect x="28" y="42" width="8" height="14" fill="currentColor"/></symbol>
+    </defs>
+  </svg>
+  <div class="emblems">
+    <div class="em"><svg class="lg"><use href="#em-vision"/></svg><svg class="sm"><use href="#em-vision"/></svg><b>Vision</b><span>The blueprint · Direction</span></div>
+    <div class="em"><svg class="lg"><use href="#em-structure"/></svg><svg class="sm"><use href="#em-structure"/></svg><b>Structure</b><span>The frame · Accountability</span></div>
+    <div class="em"><svg class="lg"><use href="#em-operations"/></svg><svg class="sm"><use href="#em-operations"/></svg><b>Operations</b><span>The lit floors · Execution</span></div>
+    <div class="em"><svg class="lg"><use href="#em-presence"/></svg><svg class="sm"><use href="#em-presence"/></svg><b>Presence</b><span>The sign · Visibility</span></div>
+  </div>
+</div></section>
+
+<section class="band dark"><div class="wrap stack lg">
+  <div class="stack">
+    <div class="eyebrow">3 · Story colour language (D72)</div>
+    <h2>Situation in greys, the change in cyan, the result in full colour</h2>
+    <p class="muted">A rough sketch of the three beats on a story panel, only to judge the colours. The real animations are designed in 4.3–4.4.</p>
+  </div>
+  <div class="story">
+    <div class="frame">
+      <svg viewBox="0 0 200 140" role="img" aria-label="Situation: a solid building drawn in muted greys">
+        <rect x="0" y="126" width="200" height="2" fill="#33435F"/>
+        <rect x="70" y="66" width="60" height="60" fill="#33435F" stroke="#5E6E88" stroke-width="1.5"/>
+        <g fill="#5E6E88"><rect x="80" y="76" width="10" height="8"/><rect x="95" y="76" width="10" height="8"/><rect x="110" y="76" width="10" height="8"/><rect x="80" y="92" width="10" height="8"/><rect x="95" y="92" width="10" height="8"/><rect x="110" y="92" width="10" height="8"/><rect x="94" y="108" width="12" height="18"/></g>
+      </svg>
+      <div class="cap"><b>Situation</b> · greys, calm</div>
+    </div>
+    <div class="frame">
+      <svg viewBox="0 0 200 140" role="img" aria-label="Change: a cyan blueprint of a taller building drawn over the grey one">
+        <rect x="0" y="126" width="200" height="2" fill="#33435F"/>
+        <rect x="70" y="66" width="60" height="60" fill="#33435F" stroke="#5E6E88" stroke-width="1.5"/>
+        <g fill="none" stroke="#12A5C9" stroke-width="1.5"><rect x="60" y="14" width="80" height="112" stroke-dasharray="4 3"/><line x1="60" y1="42" x2="140" y2="42"/><line x1="60" y1="66" x2="140" y2="66"/><line x1="100" y1="14" x2="100" y2="66" stroke-dasharray="2 3"/></g>
+        <g fill="#4FC3E0"><circle cx="60" cy="14" r="2.5"/><circle cx="140" cy="14" r="2.5"/><circle cx="60" cy="126" r="2.5"/><circle cx="140" cy="126" r="2.5"/></g>
+      </svg>
+      <div class="cap"><b>Change</b> · cyan is the only strong colour</div>
+    </div>
+    <div class="frame">
+      <svg viewBox="0 0 200 140" role="img" aria-label="Result: a taller finished building in light tones with cyan-lit windows">
+        <rect x="0" y="126" width="200" height="2" fill="#33435F"/>
+        <rect x="60" y="14" width="80" height="112" fill="#EAF3F7"/>
+        <rect x="60" y="14" width="80" height="6" fill="#12A5C9"/>
+        <g fill="#1B2B56"><rect x="70" y="30" width="14" height="10"/><rect x="93" y="30" width="14" height="10"/><rect x="116" y="30" width="14" height="10"/><rect x="70" y="50" width="14" height="10"/><rect x="116" y="50" width="14" height="10"/><rect x="70" y="70" width="14" height="10"/><rect x="93" y="70" width="14" height="10"/><rect x="93" y="104" width="14" height="22"/></g>
+        <g fill="#4FC3E0"><rect x="93" y="50" width="14" height="10"/><rect x="116" y="70" width="14" height="10"/><rect x="70" y="88" width="14" height="10"/><rect x="116" y="88" width="14" height="10"/></g>
+      </svg>
+      <div class="cap"><b>Result</b> · full ink plus cyan</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap stack lg">
+  <div class="stack">
+    <div class="eyebrow">4 · Typography</div>
+    <h2>Sora for headings, Inter for everything else</h2>
+    <p class="muted">Desktop sizes and a 375 px phone. The final type scale is set in <code>visual-direction.md</code>.</p>
+  </div>
+
+  <article class="opt">
+    <header><h3>Sora 600 + Inter 400/500/600</h3></header>
+    <div class="sample">
+      <div class="h1 sora">Growth is a choice. It needs a structured system.</div>
+      <div class="h2 sora">Four areas decide how far a business can grow</div>
+      <p class="body">Every engagement starts with understanding how your business works today. The growth plan comes next, then the systems that make the plan hold.</p>
+      <div class="btns"><button class="btn" type="button">Schedule a free call</button><button class="btn ghost" type="button">WhatsApp</button></div>
+      <div class="cap">Pick a time that suits you. We confirm within 24 hours.</div>
+    </div>
+    <div class="phone"><span class="lbl">375 px</span><div class="h1 sora">Growth is a choice. It needs a structured system.</div><p class="body">Every engagement starts with understanding how your business works today.</p></div>
+    <p class="verdict">Sora: headings only, weight 600, about −0.02em tracking. Inter: body, captions, labels, buttons, navigation and forms. No third typeface anywhere.</p>
+  </article>
+
+  <div class="stack">
+    <div class="eyebrow">5 · Type scale (visual-direction.md §2)</div>
+    <h2>Fluid sizes from a 375 px phone to a 1280 px desktop</h2>
+    <p class="muted">Resize the window to see each size move between its phone and desktop values.</p>
+  </div>
+  <div class="scale">
+    <div class="row"><span class="tok">H1 · 32→52 · Sora 600</span><span class="sora" style="font-size:clamp(2rem,1.4rem + 2.6vw,3.25rem);line-height:1.1;color:var(--navy-800)">Growth is a choice</span></div>
+    <div class="row"><span class="tok">H2 · 26→38 · Sora 600</span><span class="sora" style="font-size:clamp(1.625rem,1.25rem + 1.6vw,2.375rem);line-height:1.2;color:var(--navy-800)">Four areas decide how far a business can grow</span></div>
+    <div class="row"><span class="tok">H3 · 20→24 · Sora 600</span><span class="sora" style="font-size:clamp(1.25rem,1.1rem + 0.6vw,1.5rem);line-height:1.3;color:var(--navy-800);letter-spacing:-0.01em">One system for approvals</span></div>
+    <div class="row"><span class="tok">H4 · 17→18 · Inter 600</span><span style="font:600 clamp(1.0625rem,1rem + 0.2vw,1.125rem)/1.4 var(--f-body);color:var(--ink)">How do we get started?</span></div>
+    <div class="row"><span class="tok">Lede · 18→20 · Inter 400</span><span style="font:400 clamp(1.125rem,1.05rem + 0.4vw,1.25rem)/1.55 var(--f-body);color:var(--ink)">A plan made for your business, then the systems that make it hold.</span></div>
+    <div class="row"><span class="tok">Body · 16→17 · Inter 400</span><span style="font:400 clamp(1rem,0.95rem + 0.2vw,1.0625rem)/1.65 var(--f-body);color:var(--ink);max-width:68ch">Every engagement starts with understanding how your business works today. The growth plan comes next, then the systems that make the plan hold.</span></div>
+    <div class="row"><span class="tok">Small · 14 · Inter 400</span><span style="font:400 14px/1.5 var(--f-body);color:var(--grey-600)">Pick a time that suits you. We confirm within 24 hours.</span></div>
+    <div class="row"><span class="tok">Label · 12→13 · Inter 600</span><span class="eyebrow">Structure · Accountability</span></div>
+  </div>
+
+  <div class="stack">
+    <div class="eyebrow">6 · Radius (visual-direction.md §5)</div>
+    <div class="radii"><div style="border-radius:6px">6 · tags</div><div style="border-radius:10px">10 · buttons, fields</div><div style="border-radius:16px">16 · cards, panels</div></div>
+  </div>
+
+</div></section>

@@ -1,0 +1,9 @@
+<!doctype html><body><pre id=o></pre><script>
+const p=new URLSearchParams(location.search),step=+p.get('s')||1.5;const o=document.getElementById('o');const out=[];
+const v=document.createElement('video');v.muted=true;v.playsInline=true;v.src=p.get('v');document.body.append(v);
+const c=document.createElement('canvas');let next=0.3,x;
+v.onloadedmetadata=()=>{const s=Math.min(1,640/v.videoWidth);c.width=v.videoWidth*s;c.height=v.videoHeight*s;x=c.getContext('2d');out.push('DUR '+v.duration);v.play();
+ const cb=(now,m)=>{if(m.mediaTime>=next){x.drawImage(v,0,0,c.width,c.height);out.push('F '+m.mediaTime.toFixed(2)+' '+c.toDataURL('image/jpeg',0.8));next+=step;o.textContent=out.join('\n');}
+  if(!v.ended)v.requestVideoFrameCallback(cb);};v.requestVideoFrameCallback(cb);};
+v.onended=()=>{o.textContent=out.join('\n');document.title='DONE'};
+</script>

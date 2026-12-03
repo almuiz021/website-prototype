@@ -1,0 +1,9 @@
+<!doctype html><html><body style="margin:0;overflow:hidden;background:#000">
+<iframe id="f" style="border:0;width:100vw;height:100vh"></iframe>
+<script>
+// Review tool: /tools/frame.html?src=/&y=1200  (scrolls the framed page in steps so scroll effects update)
+const q=new URLSearchParams(location.search), f=document.getElementById('f');
+f.src=q.get('src')||'/'; if(q.get('w')){f.style.width=q.get('w')+'px'; f.style.height=(q.get('h')||812)+'px';}
+f.onload=()=>{const w=f.contentWindow, target=+(q.get('y')||0); let y=0;
+ setTimeout(function step(){ y=Math.min(target,y+(+(q.get('st')||150))); w.scrollTo(0,y); if(y<target) setTimeout(step,25); }, +(q.get('d')||1800)); };
+</script></body></html>

@@ -1,0 +1,10 @@
+<!doctype html><body><pre id=o></pre><script>
+const p=new URLSearchParams(location.search),src=p.get('v'),n=+p.get('n')||12;
+const o=document.getElementById('o');const out=[];
+const v=document.createElement('video');v.muted=true;v.src=src;
+v.onloadedmetadata=async()=>{const d=v.duration;out.push('DUR '+d+' '+v.videoWidth+'x'+v.videoHeight);
+ const c=document.createElement('canvas');const s=Math.min(1,720/v.videoWidth);c.width=v.videoWidth*s;c.height=v.videoHeight*s;const x=c.getContext('2d');
+ for(let i=0;i<n;i++){const t=(i+0.5)*d/n;await new Promise(r=>{v.onseeked=r;v.currentTime=t});x.drawImage(v,0,0,c.width,c.height);out.push('F '+t.toFixed(2)+' '+c.toDataURL('image/jpeg',0.8));}
+ o.textContent=out.join('\n');document.title='DONE';};
+v.onerror=()=>{o.textContent='ERR '+(v.error&&v.error.code)};
+</script>

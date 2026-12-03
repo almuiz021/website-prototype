@@ -1,0 +1,65 @@
+/* Home hero, right side: looping background video (replaces the building story,
+   which is kept in index-hero-story.html). Muted, no controls, never interrupts.
+   Effects: rounded lit frame, soft depth shadow, cyan rim glow, edge vignette,
+   a slow drift on the picture, and a fade + settle in when the first frame is ready. */
+
+.hero-video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--navy-950) url("../media/hero-poster.jpg") center / cover no-repeat;
+  box-shadow:
+    0 0 0 1px rgba(10, 22, 51, 0.08),
+    0 2px 6px rgba(10, 22, 51, 0.06),
+    0 24px 60px -18px rgba(10, 22, 51, 0.35),
+    0 30px 80px -40px rgba(18, 165, 201, 0.45);   /* cyan glow beneath */
+  transform: translateZ(0);                        /* keeps the rounded clip on Safari */
+}
+
+.hero-video__media {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  transform: scale(1.04);
+  animation: hero-video-drift 24s ease-in-out infinite alternate;
+}
+@keyframes hero-video-drift {
+  from { transform: scale(1.04) translate3d(-0.6%, 0, 0); }
+  to   { transform: scale(1.08) translate3d(0.6%, -0.4%, 0); }
+}
+
+/* Edge vignette + a soft navy floor so the picture sits in the page, plus a thin lit rim */
+.hero-video__shade {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(10, 22, 51, 0.28) 100%),
+    linear-gradient(180deg, rgba(10, 22, 51, 0) 65%, rgba(10, 22, 51, 0.22) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+/* Fade + settle in once the video can play (JS adds .is-ready); without JS the poster shows */
+.js .hero-video .hero-video__media { opacity: 0; transition: opacity 900ms var(--ease-settle); }
+.js .hero-video.is-ready .hero-video__media { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero-video { opacity: 0; transform: translateY(16px) scale(0.985); transition: opacity 800ms var(--ease-settle), transform 1100ms var(--ease-settle); }
+  .js .hero-video.is-in { opacity: 1; transform: none; }
+}
+
+/* Desktop: centred against the headline column */
+@media (min-width: 960px) {
+  .hero__panel { align-self: center; }
+  .hero-video { border-radius: 20px; }
+}
+
+/* Reduced motion: still poster, no drift (JS also does not start playback) */
+@media (prefers-reduced-motion: reduce) {
+  .hero-video__media { animation: none; transform: none; }
+}

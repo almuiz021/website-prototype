@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en" data-dir="blueprint" data-serif="newsreader" data-notes="off" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction comparison · StraViTech prototype</title>
+<meta name="robots" content="noindex">
+<link rel="preload" href="../fonts/newsreader_vf_latest_latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="direction.css">
+<script>document.documentElement.classList.replace('no-js','js');(function(){var q=new URLSearchParams(location.search),r=document.documentElement;['dir','serif','notes'].forEach(function(k){var v=q.get(k);if(v)r.dataset[k]=v;});})();</script>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="StraViTech home">
+      <img src="../img/logo-tile.png" alt="" width="34" height="34">
+      <span>Stra<b>Vi</b>Tech</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#">Services</a>
+      <a href="#">How we work</a>
+      <a href="#">Case studies</a>
+      <a href="#">About us</a>
+    </nav>
+    <a class="btn btn--sm" href="#contact">Schedule a free consultation</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ Statement + signature: the building, drawn ============ -->
+<section class="hero">
+  <div class="wrap grid">
+    <div class="hero__copy">
+      <h1>Growth does not happen by chance, it is by choice.</h1>
+      <p class="hero__sub">It requires a structured system. We design and build it.</p>
+      <div class="hero__acts">
+        <a class="btn" href="#contact">Schedule a free consultation</a>
+        <a class="tlink" href="#contact">Message us on WhatsApp</a>
+      </div>
+      <p class="small hero__micro">Pick a time that suits you. We confirm within 24 hours.</p>
+      <p class="note"><b>Why this looks the way it does.</b> The headline is set large in a serif, with no coloured word, no label above it and no glow. The headline is the founder's wording (D60), kept as is; its "not X, it is Y" shape is flagged in the research for a later look.</p>
+    </div>
+
+    <div class="hero__art">
+      <figure class="sheet" style="margin:0">
+        <svg class="bldg play" id="bldg" viewBox="0 0 560 440" role="img" aria-labelledby="bldg-t">
+          <title id="bldg-t">Your business drawn as a building: Vision is the roof and its direction, Structure is the frame, Operations are the floors where work happens, Presence is the sign and the entrance. Together they lead to growth.</title>
+          <!-- ground and foundation -->
+          <line class="ln ln--soft d" pathLength="1" x1="24" y1="400" x2="536" y2="400"/>
+          <rect class="ln ln--soft ln--dash d" x="146" y="400" width="268" height="16"/>
+          <!-- Operations: the floors -->
+          <rect class="ln d" pathLength="1" x="160" y="280" width="240" height="120"/>
+          <line class="ln ln--soft d" pathLength="1" x1="160" y1="340" x2="400" y2="340"/>
+          <g class="d">
+            <rect class="win" x="178" y="294" width="22" height="30"/><rect class="win" x="214" y="294" width="22" height="30"/><rect class="win" x="250" y="294" width="22" height="30"/>
+            <rect class="win" x="288" y="294" width="22" height="30"/><rect class="win" x="324" y="294" width="22" height="30"/><rect class="win" x="360" y="294" width="22" height="30"/>
+            <rect class="win" x="178" y="354" width="22" height="30"/><rect class="win" x="214" y="354" width="22" height="30"/>
+            <rect class="win" x="324" y="354" width="22" height="30"/><rect class="win" x="360" y="354" width="22" height="30"/>
+          </g>
+          <!-- Structure: the frame -->
+          <path class="ln d" pathLength="1" d="M160 280V200M240 280V200M320 280V200M400 280V200"/>
+          <path class="ln d" pathLength="1" d="M156 200H404M160 240H400"/>
+          <path class="ln ln--soft ln--dash d" d="M160 240L240 280M240 240L160 280M320 240L400 280M400 240L320 280"/>
+          <!-- Vision: the roof and the direction it faces -->
+          <path class="ln d" pathLength="1" d="M146 200L280 138L414 200"/>
+          <path class="ln d" pathLength="1" d="M280 138V92"/>
+          <path class="sign d" d="M280 92L314 102L280 112Z"/>
+          <!-- Presence: the sign and the entrance -->
+          <g class="d">
+            <rect x="204" y="208" width="152" height="26" fill="var(--ground)" stroke="var(--draw)" stroke-width="1.4"/>
+            <text x="280" y="225.5" text-anchor="middle" class="lbl">Your business</text>
+          </g>
+          <rect class="ln d" pathLength="1" x="258" y="354" width="44" height="46"/>
+          <!-- labels -->
+          <g class="d"><text class="lbl" x="24" y="118">Vision</text><text class="lbl2" x="24" y="135">Direction</text><path class="ln ln--soft" d="M92 124H214"/></g>
+          <g class="d"><text class="lbl" x="24" y="246">Structure</text><text class="lbl2" x="24" y="263">Accountability</text><path class="ln ln--soft" d="M116 252H160"/></g>
+          <g class="d"><text class="lbl" x="24" y="322">Operations</text><text class="lbl2" x="24" y="339">Execution</text><path class="ln ln--soft" d="M118 328H160"/></g>
+          <g class="d"><text class="lbl" x="424" y="216">Presence</text><text class="lbl2" x="424" y="233">Visibility</text><path class="ln ln--soft" d="M356 222H416"/></g>
+          <!-- the change: growth, drawn last -->
+          <g class="d">
+            <path class="ln ln--change" d="M512 396V96M505 106L512 94L519 106"/>
+            <path class="ln ln--change" d="M504 400H520"/>
+            <text class="lbl-change" x="512" y="80" text-anchor="middle">Growth</text>
+          </g>
+        </svg>
+        <figcaption class="sheet__title">
+          <span><strong>Your business, as one system</strong></span>
+          <span>Drawing 01</span>
+          <span><button class="replay" type="button" data-replay="bldg">Draw again</button></span>
+        </figcaption>
+      </figure>
+      <p class="note"><b>The one signature.</b> The building (D79) is drawn on once, like a technical drawing, in white hairlines on blueprint blue. Cyan appears only at the end, for growth: the change. Everything else on the page stays still or answers what the reader does.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Demonstration: a real-looking screen changing ============ -->
+<section class="sec story" id="story">
+  <div class="wrap grid">
+    <div class="story__head">
+      <h2>A purchase request, before and after the system.</h2>
+      <p class="lede">Problems and solutions, one at a time. This is how a request travels today, and how it travels once the system is in place.</p>
+    </div>
+
+    <ol class="beats" data-beats>
+      <li class="beat" data-step="0" style="--dur:4.6s">
+        <span class="beat__k">Today</span>
+        <span class="beat__t">Requests wait in four places.</span>
+        <p class="beat__p">Email, chat, a call, a word at the desk. Nobody can see who holds a request, so it sits until someone chases it.</p>
+      </li>
+      <li class="beat" data-step="1" style="--dur:4.6s">
+        <span class="beat__k">With the system</span>
+        <span class="beat__t">Raised once, sent in order.</span>
+        <p class="beat__p">Each request is raised in one place and goes to the right people in the right order. Everyone can see where it is.</p>
+      </li>
+      <li class="beat" data-step="2" style="--dur:6.2s">
+        <span class="beat__k">The result</span>
+        <span class="beat__t">Reminded when it stalls, recorded when it moves.</span>
+        <p class="beat__p">Reminders go out on their own, and every approval is kept with its time. This request cleared in one day.</p>
+      </li>
+    </ol>
+
+    <div class="story__screen">
+      <div class="app" id="app" aria-label="Sample purchase requests screen">
+        <div class="app__bar">
+          <span class="app__crumb"><span>Purchase · </span><b>Requests</b></span>
+          <span class="app__search" aria-hidden="true">Search requests <kbd>/</kbd></span>
+          <span class="app__btn" aria-hidden="true">New request</span>
+        </div>
+        <div class="app__body">
+          <nav class="app__side" aria-hidden="true">
+            <div class="on">Requests <small>24</small></div>
+            <div>Approvals <small>5</small></div>
+            <div>Purchase orders</div>
+            <div>Vendors</div>
+            <div>Payments</div>
+            <hr>
+            <div>Reports</div>
+          </nav>
+          <div class="app__main">
+            <div class="app__h"><h4>Purchase requests</h4><span>24 open</span></div>
+            <div class="app__tabs" aria-hidden="true"><span>Waiting on me</span><span class="on">All open</span><span>Approved</span></div>
+            <table class="tbl">
+              <thead><tr><th class="col-id">Request</th><th>Item</th><th class="col-raised">Raised by</th><th class="col-with">With</th><th>Status</th><th class="num">Amount</th></tr></thead>
+              <tbody>
+                <tr><td class="id col-id">PR-2417</td><td>Busbar, copper × 8</td><td class="mut col-raised">Stores</td>
+                  <td class="col-with"><span class="sw"><span class="t mut">Not clear</span><span class="s"><span class="pips"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span>Owner</span></span></td>
+                  <td><span class="sw"><span class="t warn"><i class="dot dot--warn"></i>Waiting · day 6</span><span class="s"><i class="dot dot--ok"></i>Approved · 1 day</span></span></td>
+                  <td class="num">₹4,86,300</td></tr>
+                <tr><td class="id col-id">PR-2418</td><td>Vendor payment, cable tray</td><td class="mut col-raised">Accounts</td>
+                  <td class="col-with"><span class="sw"><span class="t mut">Asked on chat</span><span class="s"><span class="pips"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span>Accounts</span></span></td>
+                  <td><span class="sw"><span class="t warn"><i class="dot dot--warn"></i>Seen, no reply</span><span class="s"><i class="dot dot--int"></i>In review</span></span></td>
+                  <td class="num">₹1,12,450</td></tr>
+                <tr><td class="id col-id">PR-2419</td><td>Site travel advance</td><td class="mut col-raised">Projects</td>
+                  <td class="col-with"><span class="sw"><span class="t mut">Said yes on a call</span><span class="s"><span class="pips"><i class="f"></i><i class="f"></i><i></i><i></i></span>Dept head</span></span></td>
+                  <td><span class="sw"><span class="t"><i class="dot"></i>No record</span><span class="s"><i class="dot dot--int"></i>In review</span></span></td>
+                  <td class="num">₹18,000</td></tr>
+                <tr><td class="id col-id">PR-2420</td><td>Lathe service contract</td><td class="mut col-raised">Maintenance</td>
+                  <td class="col-with"><span class="sw"><span class="t mut">Email, unread</span><span class="s"><span class="pips"><i class="f"></i><i></i><i></i><i></i></span>Manager</span></span></td>
+                  <td><span class="sw"><span class="t warn"><i class="dot dot--warn"></i>Waiting · day 3</span><span class="s"><i class="dot dot--int"></i>Reminder sent</span></span></td>
+                  <td class="num">₹62,000</td></tr>
+                <tr><td class="id col-id">PR-2421</td><td>Office laptops × 3</td><td class="mut col-raised">Admin</td>
+                  <td class="col-with"><span class="sw"><span class="t mut">Said yes in person</span><span class="s"><span class="pips"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span>Owner</span></span></td>
+                  <td><span class="sw"><span class="t"><i class="dot"></i>No record</span><span class="s"><i class="dot dot--ok"></i>Approved · Tue</span></span></td>
+                  <td class="num">₹2,07,900</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <aside class="panel" id="panel" aria-label="Request PR-2417">
+            <div class="panel__id">PR-2417</div>
+            <h5>Busbar, copper × 8</h5>
+            <div class="panel__meta">Raised by Stores · Mon 10:05</div>
+            <ol class="route">
+              <li class="ok"><b>Manager</b><span>Approved · Mon 12:40</span></li>
+              <li class="ok"><b>Dept head</b><span>Approved · Mon 17:10</span></li>
+              <li class="ok"><b>Accounts</b><span>Reminder sent · Tue 09:00 · approved 09:30</span></li>
+              <li class="ok"><b>Owner</b><span>Approved · Tue 11:05</span></li>
+            </ol>
+            <div class="panel__res"><span>Raised to approved</span><strong>1 day</strong></div>
+          </aside>
+        </div>
+      </div>
+      <div class="story__ctl">
+        <span class="small">Sample screen in the StraViTech product style. Sample data.</span>
+        <button class="replay small" type="button" data-toggle-story>Pause</button>
+      </div>
+      <p class="note"><b>Mock screens, done properly.</b> One whole screen at real scale instead of floating fragments: a light app with a quiet sidebar, 40px table rows, numbers right-aligned in tabular figures, status as a dot and a word. The same cells change from "today" to "with the system", so the motion explains the change. Light screens sit on the blueprint like real screenshots on a drawing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Artefact: what strategy work produces ============ -->
+<section class="sec art">
+  <div class="wrap grid">
+    <div class="art__copy">
+      <h2>What you receive is a plan your team runs every week.</h2>
+      <p class="lede">Vision and Structure work ends in documents, not software. This is a page from a growth plan: company targets broken down to the person who owns each one.</p>
+      <dl class="dl">
+        <div><dt>What it is</dt><dd>A written plan built from your goals, your numbers and how the business runs today.</dd></div>
+        <div><dt>Who owns it</dt><dd>Your leadership team. Every target has one name against it.</dd></div>
+        <div><dt>How it is used</dt><dd>Reviewed in a short weekly meeting against the scorecard.</dd></div>
+      </dl>
+      <p class="note"><b>Show the real deliverable.</b> Strategy areas are shown as the document the client receives, set like a printed page. It is still a mock, but of consulting work, which is what a strategy firm should be seen to produce. The rows arrive top to bottom because that is how targets cascade.</p>
+    </div>
+    <div class="doc-wrap">
+      <article class="doc play" id="doc" aria-label="Sample growth plan page">
+        <div class="doc__top"><span>Growth plan · Sample company</span><span>Page 4 of 18</span></div>
+        <h4>Targets, from the company to the owner.</h4>
+        <p class="doc__p">Each company target is broken into the targets of the teams that deliver it. Every line has one owner and one review date.</p>
+        <div class="casc">
+          <div class="casc__row"><span>Level</span><span>Target</span><span>Owner</span><span>Review</span></div>
+          <div class="casc__row d"><span class="casc__lvl">Company</span><span>Revenue up 30% by March 2028</span><span>Managing director</span><span class="st">Quarterly</span></div>
+          <div class="casc__row d"><span class="casc__lvl">Sales</span><span><i class="ind"></i>40 new industrial accounts</span><span>Head of sales</span><span class="st">Monthly</span></div>
+          <div class="casc__row d"><span></span><span><i class="ind"></i><i class="ind"></i>Quotes sent within 48 hours</span><span>Sales coordinator</span><span class="st">Weekly</span></div>
+          <div class="casc__row d"><span class="casc__lvl">Operations</span><span><i class="ind"></i>95% of orders out on the promised date</span><span>Plant head</span><span class="st">Weekly</span></div>
+          <div class="casc__row d"><span></span><span><i class="ind"></i><i class="ind"></i>Purchase approvals within 1 day</span><span>Accounts lead</span><span class="st">Weekly</span></div>
+          <div class="casc__row d"><span class="casc__lvl">Finance</span><span><i class="ind"></i>Receivables under 45 days</span><span>Finance manager</span><span class="st">Monthly</span></div>
+        </div>
+        <div class="doc__foot"><span>Sample page. Illustrative figures.</span><span>StraViTech</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Evidence: client work ============ -->
+<section class="sec work">
+  <div class="wrap grid">
+    <div class="work__h">
+      <h2>Client work, shown as it runs.</h2>
+    </div>
+    <div class="case">
+      <div class="case__logo"><img src="../img/clients/sara.webp" alt="Sara Optics" width="104" height="40"></div>
+      <p class="case__client">Sara Optics · Operations</p>
+      <h3>Billing and stock records, kept in one system.</h3>
+      <p class="case__built">The screen here is a mock-up. A recording of the live system replaces it once the client agrees.</p>
+      <div class="impact">
+        <div class="impact__k">The impact</div>
+        <div class="impact__row">
+          <div class="pending"><b>[result]</b>One measured change with a date. For example: invoices out the same day, from three days, by June 2026.</div>
+          <div class="pending"><b>[result]</b>A second number the client confirms in writing.</div>
+        </div>
+      </div>
+      <div class="quote pending">Client quote pending: name, role and written permission.</div>
+      <a class="tlink case__more" href="#">All client work</a>
+      <p class="note"><b>Proof, labelled honestly.</b> The impact block follows Bain's pattern: two or three hard numbers under a plain label. Until real numbers and quotes exist, the gaps are shown as gaps, not filled with invented ones.</p>
+    </div>
+    <div class="case__screen">
+      <div class="app" aria-label="Sample invoice screen">
+        <div class="app__bar">
+          <span class="app__crumb"><span>Billing · </span><b>Invoices</b></span>
+          <span class="app__search" aria-hidden="true">Search invoices <kbd>/</kbd></span>
+        </div>
+        <div class="inv">
+          <div class="inv__top"><h4>Invoice INV-0932</h4><span><i class="dot dot--ok"></i>Paid</span></div>
+          <div class="inv__meta"><span>Billed to<b>Walk-in · Counter 2</b></span><span>Date<b>Tue 14 Oct</b></span><span>Payment<b>UPI</b></span></div>
+          <table class="tbl" style="margin-top:14px">
+            <thead><tr><th>Item</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead>
+            <tbody>
+              <tr><td>Progressive lenses, 1.67 index</td><td class="num">1</td><td class="num">₹14,500</td><td class="num">₹14,500</td></tr>
+              <tr><td>Frame, titanium, rimless</td><td class="num">1</td><td class="num">₹8,900</td><td class="num">₹8,900</td></tr>
+              <tr><td>Anti-glare coating</td><td class="num">2</td><td class="num">₹1,200</td><td class="num">₹2,400</td></tr>
+              <tr><td>Eye test</td><td class="num">1</td><td class="num">₹500</td><td class="num">₹500</td></tr>
+              <tr><td class="mut">GST</td><td></td><td class="num mut">12%</td><td class="num">₹3,156</td></tr>
+            </tbody>
+          </table>
+          <div class="inv__tot"><span>Total</span><strong>₹29,456</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="clients">
+      <p>Businesses we work with</p>
+      <ul>
+        <li><img src="../img/clients/krisha.webp" alt="Krisha Mechatronics" loading="lazy"></li>
+        <li><img src="../img/clients/marriotz.webp" alt="Marriotz Electromech and Engineering Projects" loading="lazy"></li>
+        <li><img src="../img/clients/sara.webp" alt="Sara Optics" loading="lazy"></li>
+        <li><img src="../img/clients/offertag.webp" alt="Offertag" loading="lazy"></li>
+        <li><img src="../img/clients/reform.webp" alt="Reform Business and Financial Services" loading="lazy"></li>
+        <li><img src="../img/clients/dalal.webp" alt="Dalal" loading="lazy"></li>
+        <li><img src="../img/clients/uinsuccess.webp" alt="U in sUccess" loading="lazy"></li>
+        <li><img src="../img/clients/bulbule.webp" alt="Bulbule Enterprise" loading="lazy"></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Quiet: reasons ============ -->
+<section class="sec why">
+  <div class="wrap grid">
+    <div class="why__h">
+      <h2>Why businesses work with StraViTech.</h2>
+      <p class="lede">A partner that understands the business, plans with you and stays accountable until the results show.</p>
+    </div>
+    <div class="reasons">
+      <div class="reason"><h3>Business-first thinking</h3><p>We start from your goals, your numbers and how your operations really run. Every recommendation is tied to a clear business outcome.</p></div>
+      <div class="reason"><h3>Strategy and execution together</h3><p>The partner that builds your growth plan also puts it into practice: processes, roles, systems and digital presence, delivered as one programme.</p></div>
+      <div class="reason"><h3>Ownership and accountability</h3><p>We take ownership of the work as if the business were our own, and stay accountable for the results we commit to.</p></div>
+      <div class="reason"><h3>Measurable progress</h3><p>Clear goals, regular reviews and transparent reporting. You always know what has been done, what it has changed and what comes next.</p></div>
+    </div>
+    <p class="note" style="grid-column:1/-1"><b>Quiet on purpose.</b> Four reasons are not a sequence, so no 01–04 numbers, no icons, no cards and no motion. Plain rows let the eye rest between the two moving stories.</p>
+  </div>
+</section>
+
+<!-- ============ Invitation ============ -->
+<section class="sec cta band" id="contact">
+  <div class="wrap grid">
+    <h2>Tell us where the business is going next.</h2>
+    <div class="cta__side">
+      <p class="lede">A free first conversation about your goals and where the gaps are.</p>
+      <div class="hero__acts">
+        <a class="btn" href="#">Schedule a free consultation</a>
+        <a class="tlink" href="#">Message us on WhatsApp</a>
+      </div>
+      <p class="small hero__micro">Pick a time that suits you. We confirm within 24 hours.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <span class="brand"><span>Stra<b>Vi</b>Tech</span></span>
+    <span>Scaling businesses through strategy, vision and technology.</span>
+    <span>Direction prototype, not the live page.</span>
+  </div>
+</footer>
+
+<div class="rbar" role="toolbar" aria-label="Compare directions">
+  <div class="rbar__g"><span>Ground</span>
+    <button type="button" data-set="dir" data-val="blueprint">Blueprint</button>
+    <button type="button" data-set="dir" data-val="paper">Paper</button>
+  </div>
+  <div class="rbar__g"><span>Headings</span>
+    <button type="button" data-set="serif" data-val="newsreader">Newsreader</button>
+    <button type="button" data-set="serif" data-val="source">Source Serif</button>
+    <button type="button" data-set="serif" data-val="sora">Sora (today)</button>
+  </div>
+  <div class="rbar__g"><span>Notes</span>
+    <button type="button" data-set="notes" data-val="on">On</button>
+    <button type="button" data-set="notes" data-val="off">Off</button>
+  </div>
+  <a href="../">Current Home</a>
+</div>
+
+<script src="direction.js"></script>
+</body>
+</html>
